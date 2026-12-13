@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="concert">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handel's Messiah (HWV 56) — Follow-Along Libretto &amp; Time Slider</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-elevated: #171a23;
+      --bg-card: #1b1f2b;
+      --bg-card-active: #232838;
+      --border: #2c3244;
+      --border-active: #d4a64a;
+      --text: #ece7dc;
+      --text-muted: #9aa0b2;
+      --text-dim: #666d80;
+      --accent: #e5b95c;
+      --accent-strong: #f6cf78;
+      --accent-bg: rgba(229, 185, 92, 0.16);
+      --word-sung: #b8b1a3;
+      --word-upcoming: #ede8de;
+      --word-active-bg: #e5b95c;
+      --word-active-fg: #14110b;
+      --crimson: #c95b63;
+      --part1: #d4a64a;
+      --part2: #c95b63;
+      --part3: #6ba5d8;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="parchment"] {
+      --bg: #f6f1e6;
+      --bg-elevated: #efe8d8;
+      --bg-card: #fbf8f1;
+      --bg-card-active: #fffdf8;
+      --border: #ddd3bf;
+      --border-active: #9e6b16;
+      --text: #221c16;
+      --text-muted: #695d4f;
+      --text-dim: #9a8d7e;
+      --accent: #9e6b16;
+      --accent-strong: #7d5109;
+      --accent-bg: rgba(158, 107, 22, 0.12);
+      --word-sung: #7d7163;
+      --word-upcoming: #221c16;
+      --word-active-bg: #9e6b16;
+      --word-active-fg: #fffcf5;
+      --crimson: #8f232c;
+      --part1: #9e6b16;
+      --part2: #8f232c;
+      --part3: #285f91;
+      --shadow: 0 10px 28px rgba(45, 32, 12, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding-bottom: 190px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--accent-strong);
+    }
+
+    .brand .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--word-active-fg);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 28px 6px 10px;
+      font-size: 0.84rem;
+      width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--word-active-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn.active-toggle {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent-strong);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .layout.toc-hidden {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout.toc-hidden .toc-sidebar {
+      display: none;
+    }
+
+    /* Sidebar TOC */
+    .toc-sidebar {
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 265px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .toc-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .toc-list {
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-part-label {
+      padding: 8px 8px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .toc-item {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .toc-item:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .toc-item.active {
+      background: var(--accent-bg);
+      border-color: var(--border-active);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+    }
+
+    .toc-item.active .toc-num {
+      color: var(--accent-strong);
+    }
+
+    .toc-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* Libretto Main Content */
+    .libretto {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .intro-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .intro-banner strong {
+      color: var(--text);
+    }
+
+    .part-divider {
+      margin-top: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .part-divider[data-part="1"] { border-left-color: var(--part1); }
+    .part-divider[data-part="2"] { border-left-color: var(--part2); }
+    .part-divider[data-part="3"] { border-left-color: var(--part3); }
+
+    .part-divider h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .part-divider .part-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Movement Card */
+    .movement {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      scroll-margin-top: 84px;
+    }
+
+    .movement.active {
+      background: var(--bg-card-active);
+      border-color: var(--border-active);
+      box-shadow: var(--shadow);
+    }
+
+    .movement.hidden-by-filter {
+      display: none;
+    }
+
+    .mov-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mov-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mov-num {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent-strong);
+    }
+
+    .mov-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-strong);
+    }
+
+    .badge.voice {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .mov-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mov-scripture {
+      font-style: italic;
+    }
+
+    .mov-time-range {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .mov-action-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mov-action-btn:hover {
+      color: var(--accent-strong);
+      border-color: var(--accent);
+    }
+
+    /* Sections & Lines */
+    .mov-body {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.9;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 14px 0 6px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .lyric-line {
+      padding: 3px 8px;
+      margin: 2px -8px;
+      border-radius: 8px;
+      transition: background 0.18s;
+    }
+
+    .lyric-line.active-line {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .w {
+      display: inline;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: var(--word-upcoming);
+      transition: background-color 0.08s, color 0.08s;
+    }
+
+    .w:hover {
+      background: var(--accent-bg);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+    }
+
+    .w.sung {
+      color: var(--word-sung);
+    }
+
+    .w.active {
+      background: var(--word-active-bg);
+      color: var(--word-active-fg);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px var(--word-active-bg);
+    }
+
+    /* Instrumental Cue */
+    .cue-box {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .cue-box.active-cue {
+      border-color: var(--accent);
+      border-style: solid;
+      color: var(--accent-strong);
+      background: var(--accent-bg);
+    }
+
+    .cue-progress {
+      flex: 1;
+      max-width: 240px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cue-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Bottom Player Bar */
+    .player-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 96%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+      padding: 10px 18px 12px;
+    }
+
+    .player-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .now-singing-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .now-singing-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .now-mov-tag {
+      font-weight: 700;
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+
+    .now-lyric-preview {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-lyric-preview .preview-active {
+      background: var(--word-active-bg);
+      color: var(--word-active-fg);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .clock-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .clock-readout span.dim {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Sliders */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .slider-block {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+      border: 2px solid var(--bg-elevated);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      cursor: grab;
+    }
+
+    input[type="range"].time-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+      border: 2px solid var(--bg-elevated);
+      cursor: grab;
+    }
+
+    .slider-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-active);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      box-shadow: var(--shadow);
+      z-index: 80;
+      display: none;
+      white-space: nowrap;
+    }
+
+    /* Transport Row */
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .transport-left,
+    .transport-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-btn {
+      min-width: 96px;
+      justify-content: center;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+    }
+
+    select.speed-select {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .audio-badge {
+      font-size: 0.76rem;
+      color: var(--accent-strong);
+      background: var(--accent-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .recenter-btn {
+      display: none;
+    }
+
+    .recenter-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Sync Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+
+    .sync-section {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sync-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .sync-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--accent-strong);
+    }
+
+    .sync-section p {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .num-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      width: 90px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toc-sidebar {
+        position: static;
+        max-height: 260px;
+      }
+      .sliders-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      body {
+        padding-bottom: 245px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Handel's Messiah</h1>
+        <span class="subtitle">HWV 56 · Libretto by Charles Jennens</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="pill-group" role="group" aria-label="Filter by Part">
+          <button class="pill-btn active" data-part-filter="all">All</button>
+          <button class="pill-btn" data-part-filter="1">Part I</button>
+          <button class="pill-btn" data-part-filter="2">Part II</button>
+          <button class="pill-btn" data-part-filter="3">Part III</button>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search lyrics or movement..." />
+          <button id="searchClear" class="search-clear" title="Clear search">✕</button>
+        </div>
+        <button id="toggleTocBtn" class="btn" title="Show/hide movement list">Movements</button>
+        <button id="loadAudioBtn" class="btn" title="Load a local audio or video file to sync directly">Load Audio</button>
+        <input id="audioFileInput" type="file" accept="audio/*,video/*" hidden />
+        <button id="openSyncBtn" class="btn" title="Adjust tempo, offset, or snap movements to your recording">Sync &amp; Timing</button>
+        <button id="themeBtn" class="btn" title="Toggle dark/parchment theme">Parchment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="layout" class="layout">
+    <aside class="toc-sidebar" aria-label="Movement navigation">
+      <div class="toc-header">
+        <span>53 Movements</span>
+        <span id="tocTotalDur">2:18:09</span>
+      </div>
+      <div id="tocList" class="toc-list"></div>
+    </aside>
+
+    <section class="libretto" id="libretto">
+      <div class="intro-banner">
+        <div>
+          <strong>Follow along as you listen:</strong> Drag the <strong>time slider</strong> below, press <strong>Space</strong> to play/pause, or <strong>click any word</strong> to jump straight to that moment. Use <strong>Load Audio</strong> for a local recording or <strong>Sync &amp; Timing</strong> to match YouTube/Spotify/live concert tempos.
+        </div>
+        <div id="recordingPaceBadge" class="badge">Pace: Standard (~2h 18m)</div>
+      </div>
+      <div id="movementsContainer"></div>
+    </section>
+  </main>
+
+  <div id="sliderTooltip" class="slider-tooltip"></div>
+
+  <footer class="player-dock">
+    <div class="player-inner">
+      <div class="now-singing-row">
+        <div class="now-singing-left">
+          <span id="nowMovTag" class="now-mov-tag">Part I · #1 Sinfony</span>
+          <span id="nowLyricPreview" class="now-lyric-preview">Orchestral Overture</span>
+        </div>
+        <div class="audio-badge" id="audioBadge">
+          <span id="audioFileName">audio.mp3</span>
+          <button id="unloadAudioBtn" class="mov-action-btn" title="Detach audio and use built-in timer">✕</button>
+        </div>
+        <div id="clockReadout" class="clock-readout">
+          0:00:00 <span class="dim">/ 2:18:09</span>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-block">
+          <div class="slider-label-row">
+            <span>Oratorio Timeline (Part I · II · III)</span>
+            <span id="globalPctLabel">0.0%</span>
+          </div>
+          <div class="range-wrap">
+            <input id="globalSlider" class="time-slider" type="range" min="0" max="8289" step="0.1" value="0" aria-label="Oratorio time slider" />
+          </div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-label-row">
+            <span id="movSliderLabel">Movement #1</span>
+            <span id="movTimeReadout">0:00 / 3:23</span>
+          </div>
+          <div class="range-wrap">
+            <input id="movSlider" class="time-slider" type="range" min="0" max="203" step="0.1" value="0" aria-label="Current movement time slider" />
+          </div>
+        </div>
+      </div>
+
+      <div class="transport-row">
+        <div class="transport-left">
+          <button id="prevMovBtn" class="btn" title="Previous movement ([)">⏮ Prev</button>
+          <button id="back10Btn" class="btn" title="Back 10 seconds">-10s</button>
+          <button id="back1Btn" class="btn" title="Back 1 second (Left arrow)">-1s</button>
+          <button id="playPauseBtn" class="btn primary play-btn" title="Play / Pause (Space)">▶ Play</button>
+          <button id="fwd1Btn" class="btn" title="Forward 1 second (Right arrow)">+1s</button>
+          <button id="fwd10Btn" class="btn" title="Forward 10 seconds">+10s</button>
+          <button id="nextMovBtn" class="btn" title="Next movement (])">Next ⏭</button>
+        </div>
+        <div class="transport-right">
+          <label style="font-size:0.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:5px;">
+            Speed
+            <select id="speedSelect" class="speed-select">
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="0.9">0.9×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.1">1.1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2.0×</option>
+            </select>
+          </label>
+          <button id="loopMovBtn" class="btn" title="Repeat only the current movement">Loop Mvt</button>
+          <button id="autoScrollBtn" class="btn active-toggle" title="Keep active word centered">Auto-Scroll: On</button>
+          <button id="recenterBtn" class="btn primary recenter-btn">Re-center</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sync & Timing Modal -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="syncModalTitle">Sync &amp; Recording Timing</h3>
+        <button id="closeSyncBtn" class="btn">Close</button>
+      </div>
+
+      <div class="sync-section">
+        <h4>1. Performance Tempo Preset</h4>
+        <p>Different recordings of <em>Messiah</em> run at different speeds. Pick a preset or scale all movement durations to match your recording's total length.</p>
+        <div class="sync-row">
+          <button class="btn pace-preset" data-scale="0.915">Brisk Period (~2h 06m)</button>
+          <button class="btn pace-preset" data-scale="1.0">Standard (~2h 18m)</button>
+          <button class="btn pace-preset" data-scale="1.10">Grand Symphonic (~2h 32m)</button>
+        </div>
+        <div class="sync-row" style="margin-top:10px;">
+          <label style="font-size:0.82rem; color:var(--text-muted);">Custom scale (%):</label>
+          <input id="customScaleInput" class="num-input" type="number" min="50" max="180" step="1" value="100" />
+          <button id="applyScaleBtn" class="btn">Apply Scale</button>
+        </div>
+      </div>
+
+      <div class="sync-section">
+        <h4>2. Live Alignment Offset (While Listening Externally)</h4>
+        <p>Listening on YouTube, Spotify, or a live stream? Nudge the lyric highlight earlier or later without stopping playback.</p>
+        <div class="sync-row">
+          <button class="btn nudge-btn" data-delta="-10">-10s Earlier</button>
+          <button class="btn nudge-btn" data-delta="-2">-2s</button>
+          <button class="btn nudge-btn" data-delta="2">+2s</button>
+          <button class="btn nudge-btn" data-delta="10">+10s Later</button>
+          <span id="offsetDisplay" style="font-size:0.82rem; color:var(--text-muted); margin-left:6px;"></span>
+        </div>
+      </div>
+
+      <div class="sync-section">
+        <h4>3. Track-by-Track / Custom Timings</h4>
+        <p>Want to align a specific movement to your recording? Click <strong>"Align Start"</strong> on any movement card while playing, or import an LRC / JSON timing file.</p>
+        <div class="sync-row">
+          <button id="exportTimingsBtn" class="btn">Export Timings (.json)</button>
+          <button id="importTimingsBtn" class="btn">Import Timings (.json / .lrc)</button>
+          <input id="importTimingsInput" type="file" accept=".json,.lrc" hidden />
+          <button id="resetTimingsBtn" class="btn" style="color:var(--crimson);">Reset Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="mediaPlayer" hidden></audio>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+       * Complete 53-Movement Libretto of Handel's Messiah (HWV 56)
+       * Text: Charles Jennens (KJV Bible & Book of Common Prayer Psalms)
+       * Durations: Representative complete performance (~2h 18m 09s = 8289s)
+       * ========================================================================= */
+      const MOVEMENTS_DATA = [
+        // ================= PART I =================
+        {
+          id: 1, part: 1, title: "Sinfony (Overture)", type: "Sinfony", voice: "Orchestra",
+          scripture: "Instrumental", duration: 203, intro: 203, outro: 0,
+          sections: [
+            { label: "Grave — Allegro moderato", lines: [{ cue: "Orchestral Overture (French Overture & Fugue)" }] }
+          ]
+        },
+        {
+          id: 2, part: 1, title: "Comfort ye my people", type: "Accompagnato", voice: "Tenor",
+          scripture: "Isaiah 40:1–3", duration: 164, intro: 14, outro: 5,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction (Strings)" },
+                "Comfort ye, comfort ye my people, saith your God.",
+                "Speak ye comfortably to Jerusalem, and cry unto her,",
+                "that her warfare is accomplish'd, that her iniquity is pardoned.",
+                "The voice of him that crieth in the wilderness:",
+                "Prepare ye the way of the Lord, make straight in the desert a highway for our God."
+              ]
+            }
+          ]
+        },
+        {
+          id: 3, part: 1, title: "Ev'ry valley shall be exalted", type: "Air", voice: "Tenor",
+          scripture: "Isaiah 40:4", duration: 186, intro: 16, outro: 12,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Ev'ry valley shall be exalted, and ev'ry mountain and hill made low;",
+                "the crooked straight, and the rough places plain.",
+                "Ev'ry valley shall be exalted, and ev'ry mountain and hill made low;",
+                "the crooked straight, and the rough places plain."
+              ]
+            }
+          ]
+        },
+        {
+          id: 4, part: 1, title: "And the glory of the Lord", type: "Chorus", voice: "Chorus",
+          scripture: "Isaiah 40:5", duration: 158, intro: 9, outro: 6,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "And the glory, the glory of the Lord shall be revealed,",
+                "and all flesh shall see it together:",
+                "for the mouth of the Lord hath spoken it.",
+                "And the glory of the Lord shall be revealed,",
+                "and all flesh shall see it together:",
+                "for the mouth of the Lord hath spoken it."
+              ]
+            }
+          ]
+        },
+        {
+          id: 5, part: 1, title: "Thus saith the Lord", type: "Accompagnato", voice: "Bass",
+          scripture: "Haggai 2:6–7; Malachi 3:1", duration: 84, intro: 2, outro: 2,
+          sections: [
+            {
+              lines: [
+                "Thus saith the Lord, the Lord of hosts:",
+                "Yet once a little while, and I will shake the heavens and the earth,",
+                "the sea, and the dry land.",
+                "And I will shake all nations, and the desire of all nations shall come.",
+                "The Lord, whom ye seek, shall suddenly come to His temple,",
+                "even the messenger of the Covenant, whom ye delight in:",
+                "behold, He shall come, saith the Lord of hosts."
+              ]
+            }
+          ]
+        },
+        {
+          id: 6, part: 1, title: "But who may abide the day of His coming?", type: "Air", voice: "Alto / Bass",
+          scripture: "Malachi 3:2", duration: 270, intro: 14, outro: 10,
+          sections: [
+            {
+              label: "Larghetto",
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "But who may abide the day of His coming, and who shall stand when He appeareth?"
+              ]
+            },
+            {
+              label: "Prestissimo",
+              lines: [
+                "For He is like a refiner's fire."
+              ]
+            },
+            {
+              label: "Larghetto — Prestissimo",
+              lines: [
+                "But who may abide the day of His coming, and who shall stand when He appeareth?",
+                "For He is like a refiner's fire, who shall stand when He appeareth?",
+                "For He is like a refiner's fire."
+              ]
+            }
+          ]
+        },
+        {
+          id: 7, part: 1, title: "And He shall purify", type: "Chorus", voice: "Chorus",
+          scripture: "Malachi 3:3", duration: 145, intro: 2, outro: 4,
+          sections: [
+            {
+              lines: [
+                "And He shall purify the sons of Levi,",
+                "that they may offer unto the Lord an offering in righteousness.",
+                "And He shall purify the sons of Levi,",
+                "that they may offer unto the Lord an offering in righteousness."
+              ]
+            }
+          ]
+        },
+        {
+          id: 8, part: 1, title: "Behold, a virgin shall conceive", type: "Recitative", voice: "Alto",
+          scripture: "Isaiah 7:14; Matthew 1:23", duration: 25, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "Behold, a virgin shall conceive, and bear a son,",
+                "and shall call His name Emmanuel, God with us."
+              ]
+            }
+          ]
+        },
+        {
+          id: 9, part: 1, title: "O thou that tellest good tidings to Zion", type: "Air & Chorus", voice: "Alto & Chorus",
+          scripture: "Isaiah 40:9; 60:1", duration: 285, intro: 18, outro: 8,
+          sections: [
+            {
+              label: "Air (Alto)",
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "O thou that tellest good tidings to Zion, get thee up into the high mountain;",
+                "O thou that tellest good tidings to Jerusalem, lift up thy voice with strength;",
+                "lift it up, be not afraid; say unto the cities of Judah, Behold your God!",
+                "O thou that tellest good tidings to Zion, arise, shine, for thy light is come,",
+                "and the glory of the Lord is risen upon thee."
+              ]
+            },
+            {
+              label: "Chorus",
+              lines: [
+                "O thou that tellest good tidings to Zion, get thee up into the high mountain;",
+                "O thou that tellest good tidings to Jerusalem, lift up thy voice with strength;",
+                "lift it up, be not afraid; say unto the cities of Judah, Behold your God!",
+                "The glory of the Lord is risen upon thee!"
+              ]
+            }
+          ]
+        },
+        {
+          id: 10, part: 1, title: "For behold, darkness shall cover the earth", type: "Accompagnato", voice: "Bass",
+          scripture: "Isaiah 60:2–3", duration: 100, intro: 6, outro: 3,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "For behold, darkness shall cover the earth, and gross darkness the people;",
+                "but the Lord shall arise upon thee, and His glory shall be seen upon thee.",
+                "And the Gentiles shall come to thy light, and kings to the brightness of thy rising."
+              ]
+            }
+          ]
+        },
+        {
+          id: 11, part: 1, title: "The people that walked in darkness", type: "Air", voice: "Bass",
+          scripture: "Isaiah 9:2", duration: 200, intro: 11, outro: 8,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "The people that walked in darkness have seen a great light;",
+                "and they that dwell in the land of the shadow of death, upon them hath the light shined.",
+                "The people that walked in darkness have seen a great light;",
+                "and they that dwell in the land of the shadow of death, upon them hath the light shined."
+              ]
+            }
+          ]
+        },
+        {
+          id: 12, part: 1, title: "For unto us a Child is born", type: "Chorus", voice: "Chorus",
+          scripture: "Isaiah 9:6", duration: 250, intro: 11, outro: 10,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "For unto us a Child is born, unto us a Son is given,",
+                "and the government shall be upon His shoulder;",
+                "and His name shall be called Wonderful, Counsellor, The mighty God,",
+                "The everlasting Father, The Prince of Peace.",
+                "For unto us a Child is born, unto us a Son is given,",
+                "and the government shall be upon His shoulder;",
+                "and His name shall be called Wonderful, Counsellor, The mighty God,",
+                "The everlasting Father, The Prince of Peace."
+              ]
+            }
+          ]
+        },
+        {
+          id: 13, part: 1, title: "Pifa (Pastoral Symphony)", type: "Pifa", voice: "Orchestra",
+          scripture: "Instrumental", duration: 65, intro: 65, outro: 0,
+          sections: [
+            { label: "Larghetto e mezzo piano", lines: [{ cue: "Pastoral Symphony (Strings)" }] }
+          ]
+        },
+        {
+          id: 14, part: 1, title: "There were shepherds abiding in the field", type: "Recitative & Accompagnato", voice: "Soprano",
+          scripture: "Luke 2:8–9", duration: 55, intro: 2, outro: 2,
+          sections: [
+            {
+              label: "14a · Secco Recitative",
+              lines: [
+                "There were shepherds abiding in the field, keeping watch over their flocks by night."
+              ]
+            },
+            {
+              label: "14b · Accompagnato",
+              lines: [
+                "And lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them,",
+                "and they were sore afraid."
+              ]
+            }
+          ]
+        },
+        {
+          id: 15, part: 1, title: "And the angel said unto them", type: "Recitative", voice: "Soprano",
+          scripture: "Luke 2:10–11", duration: 35, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "And the angel said unto them, Fear not; for behold, I bring you good tidings of great joy,",
+                "which shall be to all people.",
+                "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+              ]
+            }
+          ]
+        },
+        {
+          id: 16, part: 1, title: "And suddenly there was with the angel", type: "Accompagnato", voice: "Soprano",
+          scripture: "Luke 2:13", duration: 18, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "And suddenly there was with the angel a multitude of the heavenly host, praising God, and saying:"
+              ]
+            }
+          ]
+        },
+        {
+          id: 17, part: 1, title: "Glory to God in the highest", type: "Chorus", voice: "Chorus",
+          scripture: "Luke 2:14", duration: 110, intro: 1, outro: 12,
+          sections: [
+            {
+              lines: [
+                "Glory to God in the highest, and peace on earth, good will towards men.",
+                "Glory to God in the highest, and peace on earth, good will towards men.",
+                { cue: "Orchestral Postlude (Receding Angels)" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 18, part: 1, title: "Rejoice greatly, O daughter of Zion", type: "Air", voice: "Soprano",
+          scripture: "Zechariah 9:9–10", duration: 260, intro: 12, outro: 10,
+          sections: [
+            {
+              label: "Part A",
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem:",
+                "behold, thy King cometh unto thee!"
+              ]
+            },
+            {
+              label: "Part B",
+              lines: [
+                "He is the righteous Saviour, and He shall speak peace unto the heathen."
+              ]
+            },
+            {
+              label: "Reprise",
+              lines: [
+                "Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem:",
+                "behold, thy King cometh unto thee!"
+              ]
+            }
+          ]
+        },
+        {
+          id: 19, part: 1, title: "Then shall the eyes of the blind be open'd", type: "Recitative", voice: "Alto",
+          scripture: "Isaiah 35:5–6", duration: 24, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "Then shall the eyes of the blind be open'd, and the ears of the deaf unstopped.",
+                "Then shall the lame man leap as an hart, and the tongue of the dumb shall sing."
+              ]
+            }
+          ]
+        },
+        {
+          id: 20, part: 1, title: "He shall feed His flock / Come unto Him", type: "Duet", voice: "Alto & Soprano",
+          scripture: "Isaiah 40:11; Matthew 11:28–29", duration: 310, intro: 15, outro: 14,
+          sections: [
+            {
+              label: "Alto",
+              lines: [
+                { cue: "Pastoral Introduction" },
+                "He shall feed His flock like a shepherd,",
+                "and He shall gather the lambs with His arm,",
+                "and carry them in His bosom, and gently lead those that are with young."
+              ]
+            },
+            {
+              label: "Soprano",
+              lines: [
+                "Come unto Him, all ye that labour, come unto Him that are heavy laden,",
+                "and He will give you rest.",
+                "Take His yoke upon you, and learn of Him, for He is meek and lowly of heart,",
+                "and ye shall find rest unto your souls."
+              ]
+            }
+          ]
+        },
+        {
+          id: 21, part: 1, title: "His yoke is easy, His burthen is light", type: "Chorus", voice: "Chorus",
+          scripture: "Matthew 11:30", duration: 140, intro: 2, outro: 6,
+          sections: [
+            {
+              lines: [
+                "His yoke is easy, and His burthen is light.",
+                "His yoke is easy, His burthen is light.",
+                "His yoke is easy, and His burthen is light."
+              ]
+            }
+          ]
+        },
+
+        // ================= PART II =================
+        {
+          id: 22, part: 2, title: "Behold the Lamb of God", type: "Chorus", voice: "Chorus",
+          scripture: "John 1:29", duration: 175, intro: 8, outro: 6,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Behold the Lamb of God, that taketh away the sin of the world.",
+                "Behold the Lamb of God, that taketh away the sin of the world."
+              ]
+            }
+          ]
+        },
+        {
+          id: 23, part: 2, title: "He was despised", type: "Air", voice: "Alto",
+          scripture: "Isaiah 53:3; 50:6", duration: 375, intro: 18, outro: 16,
+          sections: [
+            {
+              label: "Part A",
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "He was despised and rejected of men, a man of sorrows, and acquainted with grief.",
+                "He was despised and rejected of men, a man of sorrows, and acquainted with grief."
+              ]
+            },
+            {
+              label: "Part B",
+              lines: [
+                "He gave His back to the smiters, and His cheeks to them that plucked off the hair:",
+                "He hid not His face from shame and spitting."
+              ]
+            },
+            {
+              label: "Da Capo (Part A)",
+              lines: [
+                "He was despised and rejected of men, a man of sorrows, and acquainted with grief.",
+                "He was despised and rejected of men, a man of sorrows, and acquainted with grief."
+              ]
+            }
+          ]
+        },
+        {
+          id: 24, part: 2, title: "Surely He hath borne our griefs", type: "Chorus", voice: "Chorus",
+          scripture: "Isaiah 53:4–5", duration: 125, intro: 3, outro: 4,
+          sections: [
+            {
+              lines: [
+                "Surely He hath borne our griefs, and carried our sorrows!",
+                "He was wounded for our transgressions, He was bruised for our iniquities;",
+                "the chastisement of our peace was upon Him."
+              ]
+            }
+          ]
+        },
+        {
+          id: 25, part: 2, title: "And with His stripes we are healed", type: "Chorus", voice: "Chorus",
+          scripture: "Isaiah 53:5", duration: 110, intro: 1, outro: 4,
+          sections: [
+            {
+              lines: [
+                "And with His stripes we are healed.",
+                "And with His stripes we are healed.",
+                "And with His stripes we are healed."
+              ]
+            }
+          ]
+        },
+        {
+          id: 26, part: 2, title: "All we like sheep have gone astray", type: "Chorus", voice: "Chorus",
+          scripture: "Isaiah 53:6", duration: 220, intro: 4, outro: 8,
+          sections: [
+            {
+              label: "Allegro moderato",
+              lines: [
+                "All we like sheep have gone astray; we have turned ev'ry one to his own way;",
+                "all we like sheep have gone astray; we have turned ev'ry one to his own way;"
+              ]
+            },
+            {
+              label: "Adagio",
+              lines: [
+                "and the Lord hath laid on Him the iniquity of us all."
+              ]
+            }
+          ]
+        },
+        {
+          id: 27, part: 2, title: "All they that see Him laugh Him to scorn", type: "Accompagnato", voice: "Tenor",
+          scripture: "Psalm 22:7", duration: 44, intro: 2, outro: 2,
+          sections: [
+            {
+              lines: [
+                "All they that see Him laugh Him to scorn;",
+                "they shoot out their lips, and shake their heads, saying:"
+              ]
+            }
+          ]
+        },
+        {
+          id: 28, part: 2, title: "He trusted in God", type: "Chorus", voice: "Chorus",
+          scripture: "Psalm 22:8", duration: 135, intro: 2, outro: 4,
+          sections: [
+            {
+              lines: [
+                "He trusted in God that He would deliver Him:",
+                "let Him deliver Him, if He delight in Him.",
+                "He trusted in God that He would deliver Him:",
+                "let Him deliver Him, if He delight in Him."
+              ]
+            }
+          ]
+        },
+        {
+          id: 29, part: 2, title: "Thy rebuke hath broken His heart", type: "Accompagnato", voice: "Tenor",
+          scripture: "Psalm 69:20", duration: 110, intro: 4, outro: 3,
+          sections: [
+            {
+              lines: [
+                "Thy rebuke hath broken His heart; He is full of heaviness.",
+                "He looked for some to have pity on Him, but there was no man,",
+                "neither found He any to comfort Him."
+              ]
+            }
+          ]
+        },
+        {
+          id: 30, part: 2, title: "Behold, and see if there be any sorrow", type: "Arioso", voice: "Tenor",
+          scripture: "Lamentations 1:12", duration: 90, intro: 4, outro: 6,
+          sections: [
+            {
+              lines: [
+                "Behold, and see if there be any sorrow like unto His sorrow.",
+                "Behold, and see if there be any sorrow like unto His sorrow."
+              ]
+            }
+          ]
+        },
+        {
+          id: 31, part: 2, title: "He was cut off out of the land of the living", type: "Accompagnato", voice: "Tenor",
+          scripture: "Isaiah 53:8", duration: 20, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "He was cut off out of the land of the living:",
+                "for the transgressions of Thy people was He stricken."
+              ]
+            }
+          ]
+        },
+        {
+          id: 32, part: 2, title: "But Thou didst not leave His soul in hell", type: "Air", voice: "Tenor",
+          scripture: "Psalm 16:10", duration: 140, intro: 10, outro: 8,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "But Thou didst not leave His soul in hell;",
+                "nor didst Thou suffer Thy Holy One to see corruption.",
+                "But Thou didst not leave His soul in hell;",
+                "nor didst Thou suffer Thy Holy One to see corruption."
+              ]
+            }
+          ]
+        },
+        {
+          id: 33, part: 2, title: "Lift up your heads, O ye gates", type: "Chorus", voice: "Chorus",
+          scripture: "Psalm 24:7–10", duration: 190, intro: 4, outro: 6,
+          sections: [
+            {
+              lines: [
+                "Lift up your heads, O ye gates, and be ye lift up, ye everlasting doors,",
+                "and the King of Glory shall come in.",
+                "Who is this King of Glory? The Lord strong and mighty, the Lord mighty in battle.",
+                "Lift up your heads, O ye gates, and be ye lift up, ye everlasting doors,",
+                "and the King of Glory shall come in.",
+                "Who is this King of Glory? The Lord of Hosts, He is the King of Glory."
+              ]
+            }
+          ]
+        },
+        {
+          id: 34, part: 2, title: "Unto which of the angels said He at any time", type: "Recitative", voice: "Tenor",
+          scripture: "Hebrews 1:5", duration: 15, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "Unto which of the angels said He at any time,",
+                "Thou art My Son, this day have I begotten Thee?"
+              ]
+            }
+          ]
+        },
+        {
+          id: 35, part: 2, title: "Let all the angels of God worship Him", type: "Chorus", voice: "Chorus",
+          scripture: "Hebrews 1:6", duration: 85, intro: 2, outro: 4,
+          sections: [
+            {
+              lines: [
+                "Let all the angels of God worship Him.",
+                "Let all the angels of God worship Him."
+              ]
+            }
+          ]
+        },
+        {
+          id: 36, part: 2, title: "Thou art gone up on high", type: "Air", voice: "Alto / Bass",
+          scripture: "Psalm 68:18", duration: 190, intro: 14, outro: 10,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Thou art gone up on high, Thou hast led captivity captive,",
+                "and received gifts for men; yea, even for Thine enemies,",
+                "that the Lord God might dwell among them.",
+                "Thou art gone up on high, Thou hast led captivity captive,",
+                "and received gifts for men, that the Lord God might dwell among them."
+              ]
+            }
+          ]
+        },
+        {
+          id: 37, part: 2, title: "The Lord gave the word", type: "Chorus", voice: "Chorus",
+          scripture: "Psalm 68:11", duration: 70, intro: 2, outro: 3,
+          sections: [
+            {
+              lines: [
+                "The Lord gave the word: great was the company of the preachers.",
+                "The Lord gave the word: great was the company of the preachers."
+              ]
+            }
+          ]
+        },
+        {
+          id: 38, part: 2, title: "How beautiful are the feet of them", type: "Air", voice: "Soprano",
+          scripture: "Romans 10:15", duration: 150, intro: 12, outro: 8,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "How beautiful are the feet of them that preach the gospel of peace,",
+                "and bring glad tidings of good things!",
+                "How beautiful are the feet of them that preach the gospel of peace,",
+                "and bring glad tidings of good things!"
+              ]
+            }
+          ]
+        },
+        {
+          id: 39, part: 2, title: "Their sound is gone out into all lands", type: "Chorus", voice: "Chorus",
+          scripture: "Romans 10:18; Psalm 19:4", duration: 80, intro: 2, outro: 4,
+          sections: [
+            {
+              lines: [
+                "Their sound is gone out into all lands,",
+                "and their words unto the ends of the world.",
+                "Their sound is gone out into all lands,",
+                "and their words unto the ends of the world."
+              ]
+            }
+          ]
+        },
+        {
+          id: 40, part: 2, title: "Why do the nations so furiously rage together?", type: "Air", voice: "Bass",
+          scripture: "Psalm 2:1–2", duration: 170, intro: 9, outro: 6,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Why do the nations so furiously rage together,",
+                "and why do the people imagine a vain thing?",
+                "The kings of the earth rise up, and the rulers take counsel together",
+                "against the Lord, and against His Anointed."
+              ]
+            }
+          ]
+        },
+        {
+          id: 41, part: 2, title: "Let us break their bonds asunder", type: "Chorus", voice: "Chorus",
+          scripture: "Psalm 2:3", duration: 105, intro: 2, outro: 4,
+          sections: [
+            {
+              lines: [
+                "Let us break their bonds asunder,",
+                "and cast away their yokes from us.",
+                "Let us break their bonds asunder,",
+                "and cast away their yokes from us."
+              ]
+            }
+          ]
+        },
+        {
+          id: 42, part: 2, title: "He that dwelleth in heaven", type: "Recitative", voice: "Tenor",
+          scripture: "Psalm 2:4", duration: 12, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "He that dwelleth in heaven shall laugh them to scorn;",
+                "the Lord shall have them in derision."
+              ]
+            }
+          ]
+        },
+        {
+          id: 43, part: 2, title: "Thou shalt break them", type: "Air", voice: "Tenor",
+          scripture: "Psalm 2:9", duration: 120, intro: 12, outro: 8,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "Thou shalt break them with a rod of iron;",
+                "Thou shalt dash them in pieces like a potter's vessel.",
+                "Thou shalt break them with a rod of iron;",
+                "Thou shalt dash them in pieces like a potter's vessel."
+              ]
+            }
+          ]
+        },
+        {
+          id: 44, part: 2, title: "Hallelujah!", type: "Chorus", voice: "Chorus",
+          scripture: "Revelation 19:6; 11:15; 19:16", duration: 225, intro: 5, outro: 5,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Opening" },
+                "Hallelujah! Hallelujah! Hallelujah! Hallelujah! Hallelujah!",
+                "For the Lord God omnipotent reigneth.",
+                "Hallelujah! Hallelujah! Hallelujah! Hallelujah!",
+                "For the Lord God omnipotent reigneth. Hallelujah!",
+                "The kingdom of this world is become the kingdom of our Lord, and of His Christ;",
+                "and He shall reign for ever and ever.",
+                "King of Kings, and Lord of Lords!",
+                "And He shall reign for ever and ever,",
+                "King of Kings, and Lord of Lords!",
+                "Hallelujah! Hallelujah! Hallelujah! Hallelujah! Hallelujah!"
+              ]
+            }
+          ]
+        },
+
+        // ================= PART III =================
+        {
+          id: 45, part: 3, title: "I know that my Redeemer liveth", type: "Air", voice: "Soprano",
+          scripture: "Job 19:25–26; 1 Cor. 15:20", duration: 330, intro: 18, outro: 16,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "I know that my Redeemer liveth,",
+                "and that He shall stand at the latter day upon the earth.",
+                "And though worms destroy this body, yet in my flesh shall I see God.",
+                "I know that my Redeemer liveth,",
+                "for now is Christ risen from the dead, the firstfruits of them that sleep."
+              ]
+            }
+          ]
+        },
+        {
+          id: 46, part: 3, title: "Since by man came death", type: "Chorus", voice: "Chorus",
+          scripture: "1 Corinthians 15:21–22", duration: 125, intro: 2, outro: 4,
+          sections: [
+            {
+              label: "Grave",
+              lines: [
+                "Since by man came death,"
+              ]
+            },
+            {
+              label: "Allegro",
+              lines: [
+                "by man came also the resurrection of the dead."
+              ]
+            },
+            {
+              label: "Grave — Allegro",
+              lines: [
+                "For as in Adam all die, even so in Christ shall all be made alive."
+              ]
+            }
+          ]
+        },
+        {
+          id: 47, part: 3, title: "Behold, I tell you a mystery", type: "Accompagnato", voice: "Bass",
+          scripture: "1 Corinthians 15:51–52", duration: 35, intro: 1, outro: 2,
+          sections: [
+            {
+              lines: [
+                "Behold, I tell you a mystery: we shall not all sleep,",
+                "but we shall all be chang'd, in a moment, in the twinkling of an eye, at the last trumpet."
+              ]
+            }
+          ]
+        },
+        {
+          id: 48, part: 3, title: "The trumpet shall sound", type: "Air", voice: "Bass (Solo Trumpet)",
+          scripture: "1 Corinthians 15:52–53", duration: 540, intro: 30, outro: 24,
+          sections: [
+            {
+              label: "Part A",
+              lines: [
+                { cue: "Solo Trumpet & Strings Introduction" },
+                "The trumpet shall sound, and the dead shall be raised incorruptible, and we shall be chang'd.",
+                "The trumpet shall sound, and the dead shall be raised incorruptible, and we shall be chang'd."
+              ]
+            },
+            {
+              label: "Part B",
+              lines: [
+                "For this corruptible must put on incorruption, and this mortal must put on immortality."
+              ]
+            },
+            {
+              label: "Da Capo (Part A)",
+              lines: [
+                { cue: "Solo Trumpet Ritornello" },
+                "The trumpet shall sound, and the dead shall be raised incorruptible, and we shall be chang'd.",
+                "The trumpet shall sound, and the dead shall be raised incorruptible, and we shall be chang'd."
+              ]
+            }
+          ]
+        },
+        {
+          id: 49, part: 3, title: "Then shall be brought to pass", type: "Recitative", voice: "Alto",
+          scripture: "1 Corinthians 15:54", duration: 18, intro: 1, outro: 1,
+          sections: [
+            {
+              lines: [
+                "Then shall be brought to pass the saying that is written: Death is swallowed up in victory."
+              ]
+            }
+          ]
+        },
+        {
+          id: 50, part: 3, title: "O death, where is thy sting?", type: "Duet", voice: "Alto & Tenor",
+          scripture: "1 Corinthians 15:55–56", duration: 75, intro: 2, outro: 2,
+          sections: [
+            {
+              lines: [
+                "O death, where is thy sting? O grave, where is thy victory?",
+                "The sting of death is sin, and the strength of sin is the law."
+              ]
+            }
+          ]
+        },
+        {
+          id: 51, part: 3, title: "But thanks be to God", type: "Chorus", voice: "Chorus",
+          scripture: "1 Corinthians 15:57", duration: 140, intro: 2, outro: 6,
+          sections: [
+            {
+              lines: [
+                "But thanks be to God, who giveth us the victory through our Lord Jesus Christ.",
+                "But thanks be to God, who giveth us the victory through our Lord Jesus Christ."
+              ]
+            }
+          ]
+        },
+        {
+          id: 52, part: 3, title: "If God be for us", type: "Air", voice: "Soprano",
+          scripture: "Romans 8:31, 33–34", duration: 280, intro: 18, outro: 14,
+          sections: [
+            {
+              lines: [
+                { cue: "Orchestral Introduction" },
+                "If God be for us, who can be against us?",
+                "Who shall lay any thing to the charge of God's elect? It is God that justifieth.",
+                "Who is he that condemneth? It is Christ that died, yea rather, that is risen again,",
+                "who is at the right hand of God, who makes intercession for us."
+              ]
+            }
+          ]
+        },
+        {
+          id: 53, part: 3, title: "Worthy is the Lamb that was slain · Amen", type: "Chorus", voice: "Chorus",
+          scripture: "Revelation 5:12–13", duration: 430, intro: 4, outro: 12,
+          sections: [
+            {
+              label: "Largo — Andante",
+              lines: [
+                "Worthy is the Lamb that was slain, and hath redeemed us to God by His blood,",
+                "to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing."
+              ]
+            },
+            {
+              label: "Larghetto — Allegro",
+              lines: [
+                "Blessing and honour, glory and power, be unto Him that sitteth upon the throne,",
+                "and unto the Lamb, for ever and ever."
+              ]
+            },
+            {
+              label: "Grand Fugue · Amen",
+              lines: [
+                "Amen. Amen. Amen. Amen.",
+                "Amen. Amen. Amen. Amen."
+              ]
+            }
+          ]
+        }
+      ];
+
+      const PART_INFO = {
+        1: { name: "Part I", desc: "Prophecy, Advent, and the Nativity" },
+        2: { name: "Part II", desc: "The Passion, Resurrection, Ascension, and Hallelujah" },
+        3: { name: "Part III", desc: "Promise of Resurrection and Eternal Glory" }
+      };
+
+      const MELISMA_WORDS = new Set([
+        "comfort", "exalted", "glory", "revealed", "purify", "refiner's",
+        "wonderful", "counsellor", "everlasting", "rejoice", "despised",
+        "sorrows", "grief", "astray", "trusted", "gates", "break",
+        "hallelujah", "omnipotent", "reigneth", "redeemer", "liveth",
+        "trumpet", "raised", "incorruptible", "victory", "worthy", "blessing",
+        "honour", "power", "amen"
+      ]);
+
+      /* =========================================================================
+       * State & Elements
+       * ========================================================================= */
+      const state = {
+        movements: [],
+        words: [],       // flat sorted list of word timing objects
+        cues: [],        // flat list of instrumental cue objects
+        totalDuration: 0,
+        currentTime: 0,
+        isPlaying: false,
+        speed: 1.0,
+        scale: 1.0,
+        offset: 0,       // live alignment offset in seconds (applied when viewing lyrics)
+        autoScroll: true,
+        loopMovement: false,
+        partFilter: "all",
+        searchQuery: "",
+        hasAudio: false,
+        activeWordIdx: -1,
+        activeMovIdx: 0,
+        lastUserScrollAt: 0,
+        rafId: null,
+        lastFrameTs: 0
+      };
+
+      const el = {
+        layout: document.getElementById("layout"),
+        tocList: document.getElementById("tocList"),
+        tocTotalDur: document.getElementById("tocTotalDur"),
+        movementsContainer: document.getElementById("movementsContainer"),
+        globalSlider: document.getElementById("globalSlider"),
+        movSlider: document.getElementById("movSlider"),
+        movSliderLabel: document.getElementById("movSliderLabel"),
+        movTimeReadout: document.getElementById("movTimeReadout"),
+        globalPctLabel: document.getElementById("globalPctLabel"),
+        clockReadout: document.getElementById("clockReadout"),
+        nowMovTag: document.getElementById("nowMovTag"),
+        nowLyricPreview: document.getElementById("nowLyricPreview"),
+        playPauseBtn: document.getElementById("playPauseBtn"),
+        prevMovBtn: document.getElementById("prevMovBtn"),
+        nextMovBtn: document.getElementById("nextMovBtn"),
+        back10Btn: document.getElementById("back10Btn"),
+        back1Btn: document.getElementById("back1Btn"),
+        fwd1Btn: document.getElementById("fwd1Btn"),
+        fwd10Btn: document.getElementById("fwd10Btn"),
+        speedSelect: document.getElementById("speedSelect"),
+        loopMovBtn: document.getElementById("loopMovBtn"),
+        autoScrollBtn: document.getElementById("autoScrollBtn"),
+        recenterBtn: document.getElementById("recenterBtn"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        toggleTocBtn: document.getElementById("toggleTocBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        loadAudioBtn: document.getElementById("loadAudioBtn"),
+        audioFileInput: document.getElementById("audioFileInput"),
+        audioBadge: document.getElementById("audioBadge"),
+        audioFileName: document.getElementById("audioFileName"),
+        unloadAudioBtn: document.getElementById("unloadAudioBtn"),
+        mediaPlayer: document.getElementById("mediaPlayer"),
+        sliderTooltip: document.getElementById("sliderTooltip"),
+        recordingPaceBadge: document.getElementById("recordingPaceBadge"),
+        openSyncBtn: document.getElementById("openSyncBtn"),
+        closeSyncBtn: document.getElementById("closeSyncBtn"),
+        syncModal: document.getElementById("syncModal"),
+        customScaleInput: document.getElementById("customScaleInput"),
+        applyScaleBtn: document.getElementById("applyScaleBtn"),
+        offsetDisplay: document.getElementById("offsetDisplay"),
+        exportTimingsBtn: document.getElementById("exportTimingsBtn"),
+        importTimingsBtn: document.getElementById("importTimingsBtn"),
+        importTimingsInput: document.getElementById("importTimingsInput"),
+        resetTimingsBtn: document.getElementById("resetTimingsBtn")
+      };
+
+      /* =========================================================================
+       * Utilities
+       * ========================================================================= */
+      function formatTime(sec, forceHours = false) {
+        sec = Math.max(0, Math.floor(sec));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        const mm = h > 0 || forceHours ? String(m).padStart(2, "0") : String(m);
+        const ss = String(s).padStart(2, "0");
+        return h > 0 || forceHours ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+      }
+
+      function estimateWordWeight(word) {
+        const clean = word.toLowerCase().replace(/[^a-z']/g, "");
+        if (!clean) return 1;
+        // Rough syllable count
+        const vowels = clean.match(/[aeiouy]+/g);
+        let syl = vowels ? vowels.length : 1;
+        if (clean.endsWith("e") && syl > 1) syl -= 1;
+        let weight = Math.max(1, syl * 0.85);
+        if (MELISMA_WORDS.has(clean)) weight += 1.4;
+        if (/[;:]/.test(word)) weight += 1.2;
+        else if (/[,.]/.test(word)) weight += 0.9;
+        else if (/[!?]/.test(word)) weight += 1.3;
+        return weight;
+      }
+
+      /* =========================================================================
+       * Build Timeline & Render DOM
+       * ========================================================================= */
+      function loadSavedDurations() {
+        try {
+          const raw = localStorage.getItem("messiah_custom_timings_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.scale === "number") state.scale = parsed.scale;
+            if (typeof parsed.offset === "number") state.offset = parsed.offset;
+            if (Array.isArray(parsed.durations) && parsed.durations.length === MOVEMENTS_DATA.length) {
+              return parsed.durations;
+            }
+          }
+        } catch (_) {}
+        return MOVEMENTS_DATA.map((m) => m.duration);
+      }
+
+      function saveCustomTimings() {
+        try {
+          localStorage.setItem("messiah_custom_timings_v1", JSON.stringify({
+            scale: state.scale,
+            offset: state.offset,
+            durations: state.movements.map((m) => m.baseDuration)
+          }));
+        } catch (_) {}
+      }
+
+      function rebuildTimeline(baseDurations) {
+        const durations = baseDurations || (state.movements.length
+          ? state.movements.map((m) => m.baseDuration)
+          : loadSavedDurations());
+
+        let cursor = 0;
+        state.movements = MOVEMENTS_DATA.map((src, idx) => {
+          const baseDur = durations[idx];
+          const dur = Math.max(4, baseDur * state.scale);
+          const start = cursor;
+          const end = cursor + dur;
+          cursor = end;
+          return {
+            ...src,
+            idx,
+            baseDuration: baseDur,
+            duration: dur,
+            start,
+            end
+          };
+        });
+        state.totalDuration = cursor;
+
+        // Recompute word & cue timings
+        state.words = [];
+        state.cues = [];
+
+        for (const mov of state.movements) {
+          const scaledIntro = Math.min(mov.duration * 0.9, mov.intro * state.scale);
+          const scaledOutro = Math.min(mov.duration - scaledIntro, mov.outro * state.scale);
+          const vocalStart = mov.start + scaledIntro;
+          const vocalEnd = Math.max(vocalStart, mov.end - scaledOutro);
+          const vocalDur = vocalEnd - vocalStart;
+
+          // Collect all lines & cues
+          const cueItems = [];
+          const wordItems = [];
+          let totalWeight = 0;
+
+          mov.sections.forEach((sec, sIdx) => {
+            sec.lines.forEach((line, lIdx) => {
+              if (typeof line === "object" && line.cue) {
+                cueItems.push({ sIdx, lIdx, text: line.cue });
+              } else if (typeof line === "string") {
+                const tokens = line.trim().split(/\s+/);
+                tokens.forEach((tok, wIdx) => {
+                  const weight = estimateWordWeight(tok);
+                  totalWeight += weight;
+                  wordItems.push({
+                    movIdx: mov.idx,
+                    sIdx,
+                    lIdx,
+                    wIdx,
+                    text: tok,
+                    weight
+                  });
+                });
+              }
+            });
+          });
+
+          // Assign timestamps to words
+          let wCursor = vocalStart;
+          for (const w of wordItems) {
+            const wDur = totalWeight > 0 ? (w.weight / totalWeight) * vocalDur : 0;
+            w.start = wCursor;
+            w.end = wCursor + wDur;
+            wCursor = w.end;
+            w.globalIdx = state.words.length;
+            state.words.push(w);
+          }
+
+          // Assign timestamps to instrumental cues
+          if (cueItems.length > 0) {
+            cueItems.forEach((c, cIdx) => {
+              if (wordItems.length === 0) {
+                c.start = mov.start;
+                c.end = mov.end;
+              } else if (cIdx === 0 && c.lIdx === 0 && c.sIdx === 0) {
+                c.start = mov.start;
+                c.end = vocalStart;
+              } else if (cIdx === cueItems.length - 1 && scaledOutro > 0 && c.sIdx === mov.sections.length - 1) {
+                c.start = vocalEnd;
+                c.end = mov.end;
+              } else {
+                // Mid-movement cue (e.g. Da Capo Trumpet ritornello)
+                const approxFrac = (c.sIdx / Math.max(1, mov.sections.length));
+                const center = mov.start + mov.duration * approxFrac;
+                c.start = Math.max(mov.start, center - 5);
+                c.end = Math.min(mov.end, center + 7);
+              }
+              c.movIdx = mov.idx;
+              c.cueIdx = state.cues.length;
+              state.cues.push(c);
+            });
+          }
+
+          mov._wordItems = wordItems;
+          mov._cueItems = cueItems;
+        }
+
+        updateDurationUI();
+      }
+
+      function renderLibretto() {
+        const tocFrag = document.createDocumentFragment();
+        const libFrag = document.createDocumentFragment();
+        let lastPart = null;
+
+        for (const mov of state.movements) {
+          if (mov.part !== lastPart) {
+            lastPart = mov.part;
+            const partToc = document.createElement("div");
+            partToc.className = "toc-part-label";
+            partToc.textContent = PART_INFO[mov.part].name;
+            tocFrag.appendChild(partToc);
+
+            const partDiv = document.createElement("div");
+            partDiv.className = "part-divider";
+            partDiv.dataset.part = String(mov.part);
+            partDiv.innerHTML = `
+              <h2>${PART_INFO[mov.part].name}</h2>
+              <span class="part-desc">${PART_INFO[mov.part].desc}</span>
+            `;
+            libFrag.appendChild(partDiv);
+          }
+
+          // TOC button
+          const tocBtn = document.createElement("button");
+          tocBtn.className = "toc-item";
+          tocBtn.dataset.movIdx = String(mov.idx);
+          tocBtn.innerHTML = `
+            <span class="toc-num">#${mov.id}</span>
+            <span class="toc-title">${mov.title}</span>
+            <span class="toc-time">${formatTime(mov.start)}</span>
+          `;
+          tocBtn.addEventListener("click", () => jumpToMovement(mov.idx));
+          tocFrag.appendChild(tocBtn);
+          mov.tocEl = tocBtn;
+
+          // Movement card
+          const card = document.createElement("article");
+          card.className = "movement";
+          card.id = `mov-${mov.id}`;
+          card.dataset.part = String(mov.part);
+          card.dataset.movIdx = String(mov.idx);
+
+          const header = document.createElement("div");
+          header.className = "mov-header";
+          header.innerHTML = `
+            <div class="mov-title-group">
+              <span class="mov-num">#${mov.id}</span>
+              <h3 class="mov-title">${mov.title}</h3>
+              <span class="badge">${mov.type}</span>
+              <span class="badge voice">${mov.voice}</span>
+            </div>
+            <div class="mov-meta">
+              <span class="mov-scripture">${mov.scripture}</span>
+              <span class="mov-time-range">${formatTime(mov.start)} – ${formatTime(mov.end)}</span>
+              <button class="mov-action-btn align-btn" data-mov-idx="${mov.idx}" title="Snap this movement's start to the current time">Align Start</button>
+            </div>
+          `;
+          card.appendChild(header);
+
+          const body = document.createElement("div");
+          body.className = "mov-body";
+
+          let wordCursor = 0;
+          let cueCursor = 0;
+
+          mov.sections.forEach((sec) => {
+            if (sec.label) {
+              const secLbl = document.createElement("div");
+              secLbl.className = "section-label";
+              secLbl.textContent = sec.label;
+              body.appendChild(secLbl);
+            }
+
+            sec.lines.forEach((line) => {
+              if (typeof line === "object" && line.cue) {
+                const cueObj = mov._cueItems[cueCursor++];
+                const cueEl = document.createElement("div");
+                cueEl.className = "cue-box";
+                cueEl.innerHTML = `
+                  <span>♪ ${line.cue}</span>
+                  <div class="cue-progress"><div class="cue-progress-fill"></div></div>
+                `;
+                cueEl.addEventListener("click", () => seekTo(Math.max(0, cueObj.start - state.offset)));
+                cueObj.el = cueEl;
+                cueObj.fillEl = cueEl.querySelector(".cue-progress-fill");
+                body.appendChild(cueEl);
+              } else if (typeof line === "string") {
+                const lineEl = document.createElement("div");
+                lineEl.className = "lyric-line";
+                const tokens = line.trim().split(/\s+/);
+                tokens.forEach(() => {
+                  const wObj = mov._wordItems[wordCursor++];
+                  const span = document.createElement("span");
+                  span.className = "w";
+                  span.textContent = wObj.text;
+                  span.title = `Jump to ${formatTime(wObj.start)}`;
+                  span.dataset.gIdx = String(wObj.globalIdx);
+                  wObj.el = span;
+                  wObj.lineEl = lineEl;
+                  lineEl.appendChild(span);
+                  lineEl.appendChild(document.createTextNode(" "));
+                });
+                body.appendChild(lineEl);
+              }
+            });
+          });
+
+          card.appendChild(body);
+          libFrag.appendChild(card);
+          mov.cardEl = card;
+          mov.timeRangeEl = card.querySelector(".mov-time-range");
+        }
+
+        el.tocList.innerHTML = "";
+        el.tocList.appendChild(tocFrag);
+        el.movementsContainer.innerHTML = "";
+        el.movementsContainer.appendChild(libFrag);
+      }
+
+      function refreshTimeLabels() {
+        for (const mov of state.movements) {
+          if (mov.tocEl) {
+            mov.tocEl.querySelector(".toc-time").textContent = formatTime(mov.start);
+          }
+          if (mov.timeRangeEl) {
+            mov.timeRangeEl.textContent = `${formatTime(mov.start)} – ${formatTime(mov.end)}`;
+          }
+          for (const w of mov._wordItems) {
+            if (w.el) w.el.title = `Jump to ${formatTime(w.start)}`;
+          }
+        }
+      }
+
+      function updateDurationUI() {
+        el.globalSlider.max = state.totalDuration.toFixed(1);
+        el.tocTotalDur.textContent = formatTime(state.totalDuration, true);
+        el.customScaleInput.value = String(Math.round(state.scale * 100));
+        el.recordingPaceBadge.textContent = `Pace: ${Math.round(state.scale * 100)}% (~${formatTime(state.totalDuration, true)})`;
+        el.offsetDisplay.textContent = `Current offset: ${state.offset >= 0 ? "+" : ""}${state.offset.toFixed(1)}s`;
+      }
+
+      /* =========================================================================
+       * Binary Search Lookup
+       * ========================================================================= */
+      function findMovementAt(t) {
+        const list = state.movements;
+        let lo = 0, hi = list.length - 1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (t < list[mid].start) hi = mid - 1;
+          else if (t >= list[mid].end) lo = mid + 1;
+          else return mid;
+        }
+        return t >= state.totalDuration ? list.length - 1 : 0;
+      }
+
+      function findWordAt(t) {
+        const words = state.words;
+        if (words.length === 0) return -1;
+        let lo = 0, hi = words.length - 1;
+        let best = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (words[mid].start <= t) {
+            best = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        return best;
+      }
+
+      /* =========================================================================
+       * Sync Visual State to Time
+       * ========================================================================= */
+      let prevRenderedWordIdx = -1;
+      let prevRenderedMovIdx = -1;
+      let prevActiveLineEl = null;
+
+      function renderAtTime(forceFullWordPass = false) {
+        const t = Math.max(0, Math.min(state.totalDuration, state.currentTime));
+        // Effective lyric clock accounts for live alignment offset
+        const lyricT = Math.max(0, Math.min(state.totalDuration, t + state.offset));
+
+        const movIdx = findMovementAt(lyricT);
+        const mov = state.movements[movIdx];
+        const movChanged = movIdx !== prevRenderedMovIdx;
+        state.activeMovIdx = movIdx;
+
+        // Movement active highlight
+        if (movChanged) {
+          if (prevRenderedMovIdx >= 0 && state.movements[prevRenderedMovIdx]) {
+            const oldMov = state.movements[prevRenderedMovIdx];
+            oldMov.cardEl?.classList.remove("active");
+            oldMov.tocEl?.classList.remove("active");
+          }
+          mov.cardEl?.classList.add("active");
+          mov.tocEl?.classList.add("active");
+          mov.tocEl?.scrollIntoView({ block: "nearest" });
+          prevRenderedMovIdx = movIdx;
+        }
+
+        // Determine active word
+        let activeWordIdx = -1;
+        const candidateIdx = findWordAt(lyricT);
+        if (candidateIdx >= 0) {
+          const w = state.words[candidateIdx];
+          if (w.movIdx === movIdx && lyricT >= w.start && lyricT <= w.end + 0.35) {
+            activeWordIdx = candidateIdx;
+          }
+        }
+
+        // Update word classes efficiently
+        if (forceFullWordPass || Math.abs(activeWordIdx - prevRenderedWordIdx) > 1 || activeWordIdx === -1) {
+          for (let i = 0; i < state.words.length; i++) {
+            const w = state.words[i];
+            if (!w.el) continue;
+            if (i === activeWordIdx) {
+              w.el.className = "w active";
+            } else if (w.end <= lyricT) {
+              w.el.className = "w sung";
+            } else {
+              w.el.className = "w";
+            }
+          }
+        } else if (activeWordIdx !== prevRenderedWordIdx) {
+          if (prevRenderedWordIdx >= 0 && state.words[prevRenderedWordIdx]?.el) {
+            const prevW = state.words[prevRenderedWordIdx];
+            prevW.el.className = prevW.end <= lyricT ? "w sung" : "w";
+          }
+          if (activeWordIdx >= 0 && state.words[activeWordIdx]?.el) {
+            state.words[activeWordIdx].el.className = "w active";
+          }
+        }
+        prevRenderedWordIdx = activeWordIdx;
+        state.activeWordIdx = activeWordIdx;
+
+        // Active line highlight & auto-scroll
+        const activeW = activeWordIdx >= 0 ? state.words[activeWordIdx] : null;
+        const newLineEl = activeW ? activeW.lineEl : null;
+        const lineChanged = newLineEl !== prevActiveLineEl;
+        if (lineChanged) {
+          if (prevActiveLineEl) prevActiveLineEl.classList.remove("active-line");
+          if (newLineEl) newLineEl.classList.add("active-line");
+          prevActiveLineEl = newLineEl;
+        }
+        if ((lineChanged || movChanged) && state.autoScroll && Date.now() - state.lastUserScrollAt > 3500) {
+          const target = newLineEl || mov.cardEl;
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // Update instrumental cue progress bars inside active movement
+        for (const c of state.cues) {
+          if (!c.el) continue;
+          if (c.movIdx === movIdx && lyricT >= c.start && lyricT <= c.end) {
+            c.el.classList.add("active-cue");
+            const pct = Math.max(0, Math.min(100, ((lyricT - c.start) / Math.max(0.1, c.end - c.start)) * 100));
+            c.fillEl.style.width = `${pct.toFixed(1)}%`;
+          } else {
+            c.el.classList.remove("active-cue");
+            c.fillEl.style.width = lyricT > c.end ? "100%" : "0%";
+          }
+        }
+
+        // Update bottom dock & sliders
+        el.globalSlider.value = t.toFixed(1);
+        const pct = state.totalDuration > 0 ? (t / state.totalDuration) * 100 : 0;
+        el.globalPctLabel.textContent = `${pct.toFixed(1)}%`;
+        el.clockReadout.innerHTML = `${formatTime(t, true)} <span class="dim">/ ${formatTime(state.totalDuration, true)}</span>`;
+
+        const movElapsed = Math.max(0, Math.min(mov.duration, lyricT - mov.start));
+        el.movSlider.max = mov.duration.toFixed(1);
+        el.movSlider.value = movElapsed.toFixed(1);
+        el.movSliderLabel.textContent = `Mvt #${mov.id}: ${mov.title}`;
+        el.movTimeReadout.textContent = `${formatTime(movElapsed)} / ${formatTime(mov.duration)}`;
+
+        el.nowMovTag.textContent = `${PART_INFO[mov.part].name} · #${mov.id} ${mov.type}`;
+        if (activeW && activeW.lineEl) {
+          const lineWords = Array.from(activeW.lineEl.querySelectorAll(".w"));
+          el.nowLyricPreview.innerHTML = lineWords.map((sp) => {
+            const txt = sp.textContent.replace(/</g, "&lt;");
+            return sp === activeW.el ? `<span class="preview-active">${txt}</span>` : txt;
+          }).join(" ");
+        } else {
+          el.nowLyricPreview.textContent = `${mov.title} (${mov.voice})`;
+        }
+      }
+
+      /* =========================================================================
+       * Playback Clock
+       * ========================================================================= */
+      function seekTo(seconds) {
+        const clamped = Math.max(0, Math.min(state.totalDuration, seconds));
+        state.currentTime = clamped;
+        if (state.hasAudio) {
+          el.mediaPlayer.currentTime = clamped;
+        }
+        renderAtTime(true);
+      }
+
+      function jumpToMovement(movIdx) {
+        const mov = state.movements[Math.max(0, Math.min(state.movements.length - 1, movIdx))];
+        seekTo(Math.max(0, mov.start - state.offset + 0.05));
+        mov.cardEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function setPlaying(playing) {
+        state.isPlaying = playing;
+        el.playPauseBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+
+        if (state.hasAudio) {
+          if (playing) {
+            el.mediaPlayer.playbackRate = state.speed;
+            el.mediaPlayer.play().catch(() => {});
+          } else {
+            el.mediaPlayer.pause();
+          }
+        }
+
+        if (playing) {
+          state.lastFrameTs = performance.now();
+          if (!state.rafId) state.rafId = requestAnimationFrame(tick);
+        } else if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+      }
+
+      function tick(now) {
+        if (!state.isPlaying) {
+          state.rafId = null;
+          return;
+        }
+        const dt = Math.min(0.25, (now - state.lastFrameTs) / 1000);
+        state.lastFrameTs = now;
+
+        if (state.hasAudio) {
+          state.currentTime = el.mediaPlayer.currentTime;
+        } else {
+          state.currentTime += dt * state.speed;
+        }
+
+        if (state.loopMovement) {
+          const curMov = state.movements[state.activeMovIdx];
+          if (curMov && state.currentTime + state.offset >= curMov.end) {
+            seekTo(Math.max(0, curMov.start - state.offset));
+          }
+        }
+
+        if (state.currentTime >= state.totalDuration) {
+          state.currentTime = state.totalDuration;
+          renderAtTime(true);
+          setPlaying(false);
+          return;
+        }
+
+        renderAtTime(false);
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      /* =========================================================================
+       * Filters, Search & Event Wiring
+       * ========================================================================= */
+      function applyFilters() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const part = state.partFilter;
+
+        document.querySelectorAll(".part-divider").forEach((div) => {
+          div.style.display = (part === "all" || div.dataset.part === part) && !q ? "" : "none";
+        });
+
+        state.movements.forEach((mov) => {
+          const matchesPart = part === "all" || String(mov.part) === part;
+          let matchesQuery = true;
+          if (q) {
+            const hay = `${mov.id} ${mov.title} ${mov.voice} ${mov.scripture} ${mov._wordItems.map((w) => w.text).join(" ")}`.toLowerCase();
+            matchesQuery = hay.includes(q);
+          }
+          const visible = matchesPart && matchesQuery;
+          mov.cardEl?.classList.toggle("hidden-by-filter", !visible);
+          if (mov.tocEl) mov.tocEl.style.display = visible ? "" : "none";
+        });
+      }
+
+      // Click on any word to jump directly there
+      el.movementsContainer.addEventListener("click", (e) => {
+        const wordEl = e.target.closest(".w");
+        if (wordEl && wordEl.dataset.gIdx !== undefined) {
+          const w = state.words[Number(wordEl.dataset.gIdx)];
+          if (w) seekTo(Math.max(0, w.start - state.offset));
+          return;
+        }
+        const alignBtn = e.target.closest(".align-btn");
+        if (alignBtn) {
+          const mIdx = Number(alignBtn.dataset.movIdx);
+          const mov = state.movements[mIdx];
+          if (mov) {
+            state.offset = mov.start - state.currentTime;
+            saveCustomTimings();
+            updateDurationUI();
+            renderAtTime(true);
+          }
+        }
+      });
+
+      // Global & movement sliders
+      el.globalSlider.addEventListener("input", () => {
+        seekTo(Number(el.globalSlider.value));
+      });
+
+      el.movSlider.addEventListener("input", () => {
+        const curMov = state.movements[state.activeMovIdx];
+        if (curMov) {
+          const targetLyricTime = curMov.start + Number(el.movSlider.value);
+          seekTo(Math.max(0, targetLyricTime - state.offset));
+        }
+      });
+
+      // Hover preview tooltip on global slider
+      el.globalSlider.addEventListener("mousemove", (e) => {
+        const rect = el.globalSlider.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const hoverT = frac * state.totalDuration;
+        const mIdx = findMovementAt(hoverT + state.offset);
+        const mov = state.movements[mIdx];
+        el.sliderTooltip.textContent = `${formatTime(hoverT, true)} · #${mov.id} ${mov.title}`;
+        el.sliderTooltip.style.left = `${Math.min(window.innerWidth - 260, Math.max(12, e.clientX - 80))}px`;
+        el.sliderTooltip.style.top = `${rect.top - 34}px`;
+        el.sliderTooltip.style.display = "block";
+      });
+      el.globalSlider.addEventListener("mouseleave", () => {
+        el.sliderTooltip.style.display = "none";
+      });
+
+      // Transport buttons
+      el.playPauseBtn.addEventListener("click", () => setPlaying(!state.isPlaying));
+      el.prevMovBtn.addEventListener("click", () => jumpToMovement(state.activeMovIdx - 1));
+      el.nextMovBtn.addEventListener("click", () => jumpToMovement(state.activeMovIdx + 1));
+      el.back10Btn.addEventListener("click", () => seekTo(state.currentTime - 10));
+      el.back1Btn.addEventListener("click", () => seekTo(state.currentTime - 1));
+      el.fwd1Btn.addEventListener("click", () => seekTo(state.currentTime + 1));
+      el.fwd10Btn.addEventListener("click", () => seekTo(state.currentTime + 10));
+
+      el.speedSelect.addEventListener("change", () => {
+        state.speed = Number(el.speedSelect.value);
+        if (state.hasAudio) el.mediaPlayer.playbackRate = state.speed;
+      });
+
+      el.loopMovBtn.addEventListener("click", () => {
+        state.loopMovement = !state.loopMovement;
+        el.loopMovBtn.classList.toggle("active-toggle", state.loopMovement);
+      });
+
+      el.autoScrollBtn.addEventListener("click", () => {
+        state.autoScroll = !state.autoScroll;
+        el.autoScrollBtn.classList.toggle("active-toggle", state.autoScroll);
+        el.autoScrollBtn.textContent = `Auto-Scroll: ${state.autoScroll ? "On" : "Off"}`;
+        if (state.autoScroll) {
+          state.lastUserScrollAt = 0;
+          el.recenterBtn.classList.remove("visible");
+          renderAtTime(false);
+        }
+      });
+
+      el.recenterBtn.addEventListener("click", () => {
+        state.lastUserScrollAt = 0;
+        el.recenterBtn.classList.remove("visible");
+        const target = prevActiveLineEl || state.movements[state.activeMovIdx]?.cardEl;
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      window.addEventListener("wheel", () => {
+        state.lastUserScrollAt = Date.now();
+        if (state.autoScroll && state.isPlaying) {
+          el.recenterBtn.classList.add("visible");
+        }
+      }, { passive: true });
+
+      // Part filters & search
+      document.querySelectorAll("[data-part-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-part-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.partFilter = btn.dataset.partFilter;
+          applyFilters();
+        });
+      });
+
+      el.searchInput.addEventListener("input", () => {
+        state.searchQuery = el.searchInput.value;
+        el.searchClear.style.display = state.searchQuery ? "block" : "none";
+        applyFilters();
+      });
+
+      el.searchClear.addEventListener("click", () => {
+        el.searchInput.value = "";
+        state.searchQuery = "";
+        el.searchClear.style.display = "none";
+        applyFilters();
+      });
+
+      el.toggleTocBtn.addEventListener("click", () => {
+        el.layout.classList.toggle("toc-hidden");
+      });
+
+      el.themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "concert" ? "parchment" : "concert";
+        document.documentElement.setAttribute("data-theme", next);
+        el.themeBtn.textContent = next === "concert" ? "Parchment" : "Concert Dark";
+      });
+
+      // Local Audio / Video File Sync
+      el.loadAudioBtn.addEventListener("click", () => el.audioFileInput.click());
+      el.audioFileInput.addEventListener("change", () => {
+        const file = el.audioFileInput.files && el.audioFileInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        el.mediaPlayer.src = url;
+        state.hasAudio = true;
+        el.audioFileName.textContent = file.name;
+        el.audioBadge.style.display = "inline-flex";
+        el.mediaPlayer.addEventListener("loadedmetadata", () => {
+          if (isFinite(el.mediaPlayer.duration) && el.mediaPlayer.duration > 30) {
+            // Auto-scale default timeline if user loaded a full recording!
+            const rawSum = state.movements.reduce((acc, m) => acc + m.baseDuration, 0);
+            if (el.mediaPlayer.duration > 2400) {
+              state.scale = el.mediaPlayer.duration / rawSum;
+              rebuildTimeline();
+              refreshTimeLabels();
+              saveCustomTimings();
+            }
+          }
+          seekTo(0);
+          setPlaying(true);
+        }, { once: true });
+      });
+
+      el.unloadAudioBtn.addEventListener("click", () => {
+        setPlaying(false);
+        el.mediaPlayer.removeAttribute("src");
+        el.mediaPlayer.load();
+        state.hasAudio = false;
+        el.audioBadge.style.display = "none";
+      });
+
+      // Sync Modal
+      el.openSyncBtn.addEventListener("click", () => el.syncModal.classList.add("open"));
+      el.closeSyncBtn.addEventListener("click", () => el.syncModal.classList.remove("open"));
+      el.syncModal.addEventListener("click", (e) => {
+        if (e.target === el.syncModal) el.syncModal.classList.remove("open");
+      });
+
+      document.querySelectorAll(".pace-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.scale = Number(btn.dataset.scale);
+          rebuildTimeline();
+          refreshTimeLabels();
+          saveCustomTimings();
+          renderAtTime(true);
+        });
+      });
+
+      el.applyScaleBtn.addEventListener("click", () => {
+        const val = Number(el.customScaleInput.value);
+        if (val >= 50 && val <= 180) {
+          state.scale = val / 100;
+          rebuildTimeline();
+          refreshTimeLabels();
+          saveCustomTimings();
+          renderAtTime(true);
+        }
+      });
+
+      document.querySelectorAll(".nudge-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.offset += Number(btn.dataset.delta);
+          saveCustomTimings();
+          updateDurationUI();
+          renderAtTime(true);
+        });
+      });
+
+      el.resetTimingsBtn.addEventListener("click", () => {
+        state.scale = 1.0;
+        state.offset = 0;
+        localStorage.removeItem("messiah_custom_timings_v1");
+        rebuildTimeline(MOVEMENTS_DATA.map((m) => m.duration));
+        refreshTimeLabels();
+        renderAtTime(true);
+      });
+
+      el.exportTimingsBtn.addEventListener("click", () => {
+        const payload = {
+          work: "Handel Messiah HWV 56",
+          scale: state.scale,
+          offset: state.offset,
+          movements: state.movements.map((m) => ({
+            id: m.id,
+            title: m.title,
+            baseDuration: m.baseDuration
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "handel-messiah-timings.json";
+        a.click();
+      });
+
+      el.importTimingsBtn.addEventListener("click", () => el.importTimingsInput.click());
+      el.importTimingsInput.addEventListener("change", async () => {
+        const file = el.importTimingsInput.files && el.importTimingsInput.files[0];
+        if (!file) return;
+        const text = await file.text();
+        if (file.name.toLowerCase().endsWith(".json")) {
+          try {
+            const data = JSON.parse(text);
+            if (typeof data.scale === "number") state.scale = data.scale;
+            if (typeof data.offset === "number") state.offset = data.offset;
+            if (Array.isArray(data.movements) && data.movements.length === MOVEMENTS_DATA.length) {
+              rebuildTimeline(data.movements.map((m) => Number(m.baseDuration) || 60));
+              refreshTimeLabels();
+              saveCustomTimings();
+              renderAtTime(true);
+            }
+          } catch (_) {
+            alert("Could not parse JSON timing file.");
+          }
+        } else if (file.name.toLowerCase().endsWith(".lrc")) {
+          // Parse LRC timestamps matching movement titles or sequential markers
+          const lines = text.split(/\r?\n/);
+          const stamps = [];
+          for (const line of lines) {
+            const m = line.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);
+            if (m) {
+              const t = Number(m[1]) * 60 + Number(m[2]);
+              stamps.push({ time: t, text: m[3].trim() });
+            }
+          }
+          if (stamps.length >= 2) {
+            const totalLrc = stamps[stamps.length - 1].time;
+            const rawSum = MOVEMENTS_DATA.reduce((a, m) => a + m.duration, 0);
+            state.scale = Math.max(0.5, Math.min(1.8, totalLrc / rawSum));
+            rebuildTimeline();
+            refreshTimeLabels();
+            saveCustomTimings();
+            renderAtTime(true);
+          }
+        }
+      });
+
+      // Keyboard Shortcuts
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setPlaying(!state.isPlaying);
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          seekTo(state.currentTime - (e.shiftKey ? 10 : 1));
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          seekTo(state.currentTime + (e.shiftKey ? 10 : 1));
+        } else if (e.key === "[") {
+          jumpToMovement(state.activeMovIdx - 1);
+        } else if (e.key === "]") {
+          jumpToMovement(state.activeMovIdx + 1);
+        }
+      });
+
+      /* =========================================================================
+       * Initialize
+       * ========================================================================= */
+      rebuildTimeline();
+      renderLibretto();
+      renderAtTime(true);
+    })();
+  </script>
+</body>
+</html>
